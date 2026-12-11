@@ -57,6 +57,8 @@ set -gx LD_LIBRARY_PATH /usr/local/lib
 # C++ PATH
 set -gx CPLUS_INCLUDE_PATH /usr/include/c++/13 /usr/include/x86_64-linux-gnu/c++/13 /usr/lib/gcc/x86_64-linux-gnu/13 /usr/lib/gcc/x86_64-linux-gnu/14 $CPLUS_INCLUDE_PATH
 
+set -gx PATH "/home/y/.pixi/bin" $PATH
+
 ```
 
 
