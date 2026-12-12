@@ -15,7 +15,7 @@ fish_add_path "$HOME/.local/bin"
 #fish_add_path "$HOME/utilities/c3c/build"
 #
 fish_add_path /opt/homebrew/bin/
-#fish_add_path /opt/homebrew/opt/llvm/bin
+fish_add_path /opt/homebrew/opt/llvm/bin
 #fish_add_path "$HOME/utilities/c3_compiler"
 #fish_add_path /opt/homebrew/opt/llvm@17/bin
 #fish_add_path /opt/homebrew/include/
@@ -29,6 +29,15 @@ fish_add_path /Applications/Alacritty.app/Contents/MacOS/
 #fish_add_path /opt/homebrew/lib
 #fish_add_path -U $HOME/go/bin
 #fish_add_path -U /opt/homebrew/opt/binutils/bin
+fish_add_path /opt/homebrew/opt/binutils/bin
+fish_add_path /opt/homebrew/opt/coreutils/libexec/gnubin
+
+fish_add_path $LFORTRAN_BUILD_DIR/inst/bin
+
+# macOS starts every process with a soft limit of 256 open files, which Neovim flags in :checkhealth.
+# -S changes only the soft limit; without it fish would also lower the hard limit to 8192 for
+# everything started from this shell.
+ulimit -S -n 8192
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
@@ -71,8 +80,9 @@ if status is-interactive
     # set -gx
 
     # LLVM
-    #set -gx LDFLAGS -L/opt/homebrew/opt/llvm/lib
-    #set -gx CPPFLAGS -I/opt/homebrew/opt/llvm/include
+    set -gx LDFLAGS -L/opt/homebrew/opt/llvm/lib
+    set -gx CPPFLAGS -I/opt/homebrew/opt/llvm/include
+    set -gx CMAKE_PREFIX_PATH /opt/homebrew/opt/llvm
 
     # LLVM 17(c3c)
     #set -gx LDFLAGS "-L/opt/homebrew/opt/llvm@17/lib"
@@ -98,6 +108,13 @@ if status is-interactive
     # Vulkan validation layers
     set -gx VK_LAYER_PATH \
         "$VULKAN_SDK/share/vulkan/explicit_layer.d"
+
+    # binutils
+    set -gx LDFLAGS -L/opt/homebrew/opt/binutils/lib
+    set -gx CPPFLAGS -I/opt/homebrew/opt/binutils/include
+
+    # fortran(lfortran)
+    set -gx LFORTRAN_BUILD_DIR $HOME/utilities/lfortran
 
 end
 
